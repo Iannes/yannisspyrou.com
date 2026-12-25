@@ -1,0 +1,3 @@
+# SEO foundation implementation
+
+Audit PR #1 merged. Netlify bot reported preview ready for audit head 527b29b; production not verified. Retain existing Astro www host and trailing-slash canonical convention provisionally; no redirect or DNS changes until live host policy confirmed. Shared metadata, author/schema, draft filtering, utility noindex, sitemap filter, updated descriptions and optional llms.txt. Generated HTML checks wired into build; not executed in this context. No essay text or archived slug changes. Pending: preview build, actual HTTP redirects, search console and measurements, draft fixture test, favicon and tag case audit.

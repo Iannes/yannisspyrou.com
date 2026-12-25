@@ -1,15 +1,22 @@
 ---
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_DESCRIPTION } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import '../styles/global.css';
 
 export interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
+  article?: { pubDate: Date; updatedDate?: Date; heroImage?: string };
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const { title, description = SITE_DESCRIPTION, noindex = false, article } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+canonical.pathname = canonical.pathname.replace(/\/?$/, '/');
+const pageTitle = title.includes(SITE_TITLE) ? title : `${title} | ${SITE_TITLE}`;
+const author = { '@type': 'Person', name: SITE_TITLE, url: new URL('/about/', canonical).href };
+const schema = article ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, author, datePublished: article.pubDate.toISOString(), ...(article.updatedDate ? { dateModified: article.updatedDate.toISOString() } : {}), mainEntityOfPage: canonical.href, ...(article.heroImage ? { image: new URL(article.heroImage, canonical).href } : {}) } : canonical.pathname === '/' ? { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_TITLE, url: canonical.href, author } : canonical.pathname === '/about/' ? { '@context': 'https://schema.org', ...author } : null;
 ---
 
 <!DOCTYPE html>
@@ -20,7 +27,16 @@ const { title, description = SITE_DESCRIPTION } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical.href} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta name="twitter:card" content={article?.heroImage ? 'summary_large_image' : 'summary'} />
+    {article?.heroImage && <meta property="og:image" content={new URL(article.heroImage, canonical).href} />}
+    {schema && !noindex && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
     <script is:inline>
       (() => {
         try {

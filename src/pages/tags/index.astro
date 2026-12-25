@@ -6,7 +6,7 @@ import TagBadge from '../../components/TagBadge.astro';
 const posts = await getCollection('blog');
 
 const tagMap = new Map<string, number>();
-for (const post of posts.filter((post) => !post.data.archived)) {
+for (const post of posts.filter((post) => !post.data.archived && !post.data.draft)) {
   for (const tag of post.data.tags ?? []) {
     tagMap.set(tag, (tagMap.get(tag) ?? 0) + 1);
   }
