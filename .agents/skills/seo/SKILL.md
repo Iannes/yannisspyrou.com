@@ -29,3 +29,7 @@ Run `npm run build` (includes `npm run check:seo`). Inspect relevant generated H
 ## Measurement and maintenance
 
 Use docs/seo as the authoritative audit, priority and measurement record. Record dated evidence, revision, tool and scope; distinguish source observations, generated output, production HTTP evidence, lab performance and authenticated search data. Update the relevant record when findings are resolved or new evidence appears; append operational checkpoints to dated agent memory without copying the audit. Prioritize measured problems and current authoritative search documentation over speculative optimization. Do not invent traffic, rankings, Core Web Vitals or backlinks. No new tracking, external accounts, purchases or changes to editorial approval rules without owner authorization.
+
+## Contextual internal links
+
+When preparing a new article, inspect relevant existing published articles for natural opportunities to link in both directions. Prefer descriptive anchor text embedded in existing prose; preserve the author's voice and avoid forced links or keyword stuffing. Verify destination routes and distinguish proposed links from applied changes. Existing published articles may be edited only with applicable owner approval; the editorial pilot may propose such changes but must not publish them autonomously.
