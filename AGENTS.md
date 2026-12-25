@@ -109,3 +109,8 @@ After content or route changes:
 ## SEO infrastructure
 
 - Read the [SEO skill](.agents/skills/seo/SKILL.md) before publishing or changing metadata, routes, layouts, archives or deployment configuration. Use [docs/seo](docs/seo/README.md) for audit evidence and measurement priorities. Preserve editorial voice, stable URLs and build validation; never bypass failed SEO checks.
+
+## Research capture before manuscript work
+
+- Read the [research capture skill](.agents/skills/research-capture/SKILL.md) before creating or revising any draft manuscript or published article. Capture substantive new discussion insights in the research journal before synthesis; use existing evidence without duplication when nothing new is available.
+- Treat the journal as the canonical input for scheduled editorial work. Do not assume agents can retrieve other conversations. Preserve owner perspectives, distinguish hypotheses from findings, and maintain public-repository privacy and publication approval boundaries.

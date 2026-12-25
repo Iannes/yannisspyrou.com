@@ -10,3 +10,7 @@ Read [writing style](../../../docs/editorial/writing-style.md), relevant researc
 For essays, explore an actual observation or question and let the reasoning determine the structure. Select examples that advance the argument. Integrate caveats naturally. Do not default to procedural headings, exhaustive timelines, bullet lists or mandatory conclusions. For tutorials, use explicit steps and verified or clearly illustrative code where useful. Keep the research record separate from the narrative.
 
 Write manuscripts in drafts/ and update the article tracker. Never invent experiences, quotes, benchmarks, feelings or conclusions. Do not mimic another author's distinctive style. Use evidence verification and editorial review before requesting publication approval.
+
+## Before writing or revising
+
+Read and follow the [research capture skill](../research-capture/SKILL.md). Capture substantive new research insights in the journal before manuscript synthesis; recover existing evidence when no new capture is needed.

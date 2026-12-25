@@ -22,3 +22,7 @@ Do not include credentials, account details, holdings, private financial informa
 - [2026-12-25 — Autonomous engineering observations](daily-notes/2026-12-25.md)
 
 Historical reconstruction and article planning will follow as evidence is recovered.
+
+## Discussion capture and editorial input
+
+Follow the [research capture skill](../.agents/skills/research-capture/SKILL.md) before manuscript work. Capture meaningful questions, perspectives, hypotheses and evidence from available discussions in dated notes, without raw transcripts or private material. The journal is the canonical input for future editorial cycles; cross-chat access is not assumed.
