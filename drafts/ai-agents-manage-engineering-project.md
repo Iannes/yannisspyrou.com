@@ -1,67 +1,85 @@
-# What happens when AI agents manage an engineering project?
+# What happens when you stop managing your AI agents?
 
-Working manuscript — not approved for publication.
+At some point today, I noticed that my AI engineering team hadn't set up CI.
 
-On Christmas Day 2026, I ran an experiment with a question that has been on my mind for some time: what happens if I stop directing individual coding tasks and instead give an AI orchestrator responsibility for an engineering project?
+The project was growing, tests were being added, and pull requests were getting merged. Everything was being tested manually across different environments, but there was no automated CI pipeline.
 
-The result was thirteen merged pull requests in one day. But the number of pull requests is not the reason I find the experiment interesting.
+Normally, I'd create an issue and make sure it gets prioritized.
 
-## From coding assistant to engineering workforce
+This time I decided not to.
 
-I've been exploring repository-native agent memory: how an agent can recover decisions, unfinished work and evidence without relying on the conversation that originally produced them. I wanted to see how those ideas would behave in a real project rather than only in isolated recovery tests.
+I wanted to see whether the agent managing the project would identify the requirement and add it to its own backlog without me telling it to.
 
-The application was a personal trading research desk. The initial scope was deliberately offline and deterministic. No live accounts, trades or runtime language models were involved. The goal was to build a foundation for technical analysis and options research using synthetic data, while leaving unavailable market data and vendor-specific methods explicitly unresolved.
+Later that day, it did.
 
-I gave an orchestrator permission to plan, delegate, review and merge validated work. I retained control over the trading methodology and external integrations. The orchestrator was also required to maintain a dependency-aware backlog and persist recoverable state throughout execution.
+Now, this might not sound particularly impressive. The project already had reproducibility requirements, and the agent knew CI was missing. But that's not really what interested me.
 
-This is what I mean by an elastic software engineering workforce: specialized agents coordinated around a common project, with capacity adjusted to the work and available resources.
+What interested me was that I didn't have to manage the task.
 
-## What happened during the day
+I've spent the last few weeks experimenting with agent memory, persistent engineering knowledge and how agents can recover work from previous sessions. Somewhere along the way, I started wondering whether we could use these mechanisms to build something resembling an engineering team rather than another coding assistant.
 
-The first pass established the architecture, data contracts and an offline replay engine. The extended pass added session aggregation, exact split adjustments, technical indicators, multi-session history, volume profiles, options evidence, standard expiration breakevens, manual portfolio coverage and structured command-line diagnostics.
+Today I gave that idea a proper test.
 
-Across both passes, the orchestrator reported 17 distinct delegated Cloud sessions, 20 continuation turns, 13 merged pull requests and no failed session admissions. The final suite contained 96 tests, run successfully by the reviewer in four environment configurations.
+By the end of the development pass, the orchestrator had delegated work across 17 separate Codex Cloud sessions, merged 13 pull requests and stopped with a validated implementation and a recorded next task.
 
-I checked the merge records and the repository's execution checkpoint with a separate conversational assistant. The review records identify tested revisions, commands and findings. I did not personally rerun the tests. The project is private, so these figures describe an inspected case study, not a publicly reproducible benchmark.
+The application isn't finished. It doesn't even use real market data yet.
 
-## The reviewer was more interesting than the test count
+But I'm starting to think the application might be the least interesting part of this experiment.
 
-One implementation passed its author's tests but accepted malformed or future-dated last-trade values. A separate reviewer reproduced the problem, and the engineer corrected it before the orchestrator merged the change.
+## Who manages the work?
 
-A later defect was more consequential. Conflicting terms for an existing short option outside the current scan could cause the coverage calculation to overstate available shares. The reviewer demonstrated the failure at the precise information cutoff. The corrected implementation withheld the result rather than presenting unsupported capacity.
+The project is a personal trading research desk. I wanted its calculations to be deterministic, with no language model involved at runtime. For now, everything runs against synthetic data.
 
-There were also numeric boundary failures and a missing-file traceback. These led to dedicated hardening tasks rather than being forgotten after the initial review.
+I had already defined the trading methodology and the boundaries of the project. What I handed over was the engineering work: planning, breaking down requirements, assigning tasks, reviewing implementations and merging changes.
 
-Passing tests were not treated as sufficient evidence for acceptance. The reviewer had a separate responsibility: challenge the implementation, find counterexamples and verify corrections. The extended pass reused one reviewer session across ten engineering sessions. That provides separation from the authors, although it is not the same as independent teams or independent models.
+I used Dot as the orchestrator and Codex Cloud sessions as the engineering workers. Instead of asking for a feature every time a session finished, I authorized the orchestrator to decide what should happen next. It had to maintain a dependency-aware backlog and record its state before delegation, after each task and after each merge.
 
-## Requirements emerged during execution
+That last requirement comes from my experiments with agent memory. If the knowledge of a project lives only in the conversation with an agent, losing that conversation becomes an engineering problem. A new session should be able to recover the work from the repository itself.
 
-The technical indicator implementation exposed a product gap: one regular session of half-hour bars is insufficient to initialize a period-14 RSI. The reviewer identified the limitation, and the orchestrator created and prioritized a multi-session history task.
+The interesting question is whether those mechanisms can support a team, not just an individual agent.
 
-I also noticed the absence of CI and the need for a reproducible environment during our audit. Rather than immediately assigning those tasks, I chose to observe what the orchestrator would do. It later recorded both as an engineering requirement.
+## The tests passed. The reviewer found a problem anyway.
 
-That is not a controlled demonstration of independent discovery. The project already contained reproducibility constraints and the first report acknowledged missing CI. What it does show is that the orchestrator incorporated the concern into its own backlog without a new instruction from me.
+One of the tasks involved determining how many shares are available to cover proposed options contracts. The implementing agent had a passing test suite, but the reviewer found a case where an existing short call outside the current scan could be overlooked when its contract terms conflicted with other evidence.
 
-## Knowing when to stop
+That matters. The software could report that a proposed position was covered when it didn't have enough reliable information to establish that.
 
-The experiment was bounded by available computational resources. The orchestrator stopped at a clean, validated boundary, with a recorded next task and no active development sessions reported. The five-hour allowance had reset between passes, and the final rounded reading was 11% remaining.
+The reviewer reproduced the problem at the exact moment the conflicting information became available. The engineer corrected the implementation, added regression tests and sent it back for review. Only then was it merged.
 
-These readings are not exact task costs. I cannot infer productivity per euro or compare this workflow fairly with a human engineering team from them.
+This wasn't the only time that happened. Another implementation accepted malformed or future-dated last-trade values. Earlier reviews exposed numeric overflow failures, and a later one found an uncaught missing-file exception. Those findings resulted in corrections or dedicated follow-up tasks.
 
-The important operational detail is that stopping did not require abandoning the project state. The repository contained the next action, completed work and verification evidence.
+By the end of the day the suite contained 96 tests. The reviewer reported running all of them successfully in four environment configurations. That's useful evidence, but the counterexamples are more interesting to me than the test count.
 
-## What this experiment does not establish
+During the extended pass, ten engineering sessions worked with one separate reviewer session. Reusing the reviewer gave it continuity across tasks, while keeping it distinct from the implementing agents. It doesn't guarantee independent judgment in the way that different human teams or models might, and shared blind spots remain a concern.
 
-One day is not enough to establish sustained autonomy, production readiness or economic superiority. The application is still offline and synthetic. CI remains unfinished, real-data access is unresolved, and independently calculated indicators are not claimed to reproduce proprietary vendor methods.
+## Sometimes the requirement is the bug
 
-There is also a risk that agents share blind spots. Distinct review sessions help, but they do not eliminate that risk. Future experiments need to examine recovery across interruptions, increasing complexity, rework and the actual cost of validation.
+The technical analysis work exposed a different kind of problem.
 
-## Where I want to take this
+A regular US equity session contains thirteen half-hour bars. A period-14 RSI needs fourteen price changes before it can initialize. The implementation could calculate the indicator correctly and still be unable to provide it with the history it had.
 
-I am interested in the engineering process more than the volume of generated code. Can a group of agents maintain a coherent architecture, discover missing requirements, challenge each other's work and resume after interruption without requiring a human to coordinate every task?
+The reviewer pointed this out. The orchestrator created a multi-session history task and prioritized it before the later integration work.
 
-This first day provides a concrete example worth investigating further. It is not the final answer.
+I find that distinction important. Correctly implementing a specification isn't necessarily the same as solving the problem. Here, the review process helped identify a missing requirement rather than simply a defect in the code.
 
----
+It's also why I didn't want to assign the CI task myself. I wanted to observe whether the orchestrator would take responsibility for the work beyond the immediate implementation.
 
-Editorial notes (remove before publication): Source is research-journal/daily-notes/2026-12-25.md, including the end-of-day audit. Private source identifiers are not public citations. First-person framing is proposed for owner review; verify voice against existing articles before approval. No distinct editorial reviewer has reviewed this manuscript yet.
+The CI requirement is now in the backlog, not implemented. And because the orchestrator already knew CI was missing, this wasn't a blinded test of discovery. It was an observation of how the agent prioritized a known engineering concern without another instruction.
+
+## Engineering capacity as a resource
+
+I've been thinking about this as an elastic software engineering workforce. Rather than maintaining a fixed number of agents, an orchestrator could allocate specialized workers according to the work available, its dependencies and the cost of completing it properly.
+
+Today's experiment was a small version of that idea. I set a resource boundary and asked the orchestrator to preserve enough capacity for independent validation. It stopped with a reported 11% of the current five-hour allowance remaining rather than starting another substantial task it might not be able to finish and review.
+
+The allowance had reset between the two development passes, and the readings are rounded. I don't have enough information to calculate the cost of individual tasks, let alone compare this workflow with a human engineering team.
+
+What I do have is a stopping point. The repository records the merged work, review findings and the next task. The next session shouldn't need to reconstruct the day from a chat transcript.
+
+I checked the merge records and the execution checkpoint with a separate conversational assistant. We inspected portions of the changes and the review evidence, but did not rerun the tests ourselves. The repository is private, so this is a documented case study rather than a publicly reproducible benchmark.
+
+There is still a lot of engineering left to do. The application uses synthetic data, CI is outstanding, and several external data and vendor-method questions remain unresolved. One productive day tells us very little about what happens after a month of accumulating complexity.
+
+That's what I want to explore next. Can this kind of workforce maintain an architecture over time, recover after interruptions and challenge its own decisions without requiring me to coordinate every task?
+
+Today I got to watch it work. The next experiment is whether I can come back tomorrow and watch it pick up where it left off.

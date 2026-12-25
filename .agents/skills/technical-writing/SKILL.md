@@ -5,6 +5,8 @@ description: Draft grounded standalone technical articles in the owner's editori
 
 # Technical writing
 
-Read [writing style](../../../docs/editorial/writing-style.md) and relevant research. Inspect existing published articles for voice and structure; do not assume a generic style is the owner's voice. Identify audience, central question and supporting evidence. Explain context, decisions, alternatives, implementation and limitations. Use concise code examples only when verified or explicitly illustrative. Define unfamiliar terms and make each article standalone.
+Read [writing style](../../../docs/editorial/writing-style.md), relevant research and existing published work. Identify the reader, the central idea and the evidence. Choose a form suited to the subject: engineering essay, tutorial, case study or reflection. These are options, not templates.
 
-Write manuscripts in drafts/ and update the article tracker. Never invent personal experiences, quotes, benchmarks or conclusions. Label unverified claims and request owner input where necessary. Use evidence verification and editorial review before requesting publication approval.
+For essays, explore an actual observation or question and let the reasoning determine the structure. Select examples that advance the argument. Integrate caveats naturally. Do not default to procedural headings, exhaustive timelines, bullet lists or mandatory conclusions. For tutorials, use explicit steps and verified or clearly illustrative code where useful. Keep the research record separate from the narrative.
+
+Write manuscripts in drafts/ and update the article tracker. Never invent experiences, quotes, benchmarks, feelings or conclusions. Do not mimic another author's distinctive style. Use evidence verification and editorial review before requesting publication approval.
