@@ -118,3 +118,5 @@ After content or route changes:
 ## Editorial orchestration
 
 - For owner-requested or separately authorized scheduled editorial cycles, read the [editorial orchestration skill](.agents/skills/editorial-orchestration/SKILL.md). Use readiness-driven selection, scoped responsibilities, recoverable checkpoints and evidence-based review. The skill does not itself authorize scheduling, delegation, publication or deployment; existing approval boundaries remain in force.
+
+- Exception to the general prohibition on automatic delegation: the owner-approved [editorial pilot](docs/editorial/editorial-pilot.md) permits bounded Dot editorial delegation only within that policy. All other delegation and publication restrictions remain unchanged.

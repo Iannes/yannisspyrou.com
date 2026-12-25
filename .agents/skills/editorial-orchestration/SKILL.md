@@ -5,7 +5,7 @@ description: Coordinate an authorized editorial cycle using persistent research 
 
 # Editorial orchestration
 
-Use only for an owner-requested or separately authorized scheduled editorial cycle. This skill defines procedure, not authorization to create schedules, delegate or publish.
+Use only for an owner-requested or separately authorized scheduled editorial cycle. This skill defines procedure, not authorization to create schedules, delegate or publish. For the approved Dot pilot, read the [editorial pilot authorization](../../../docs/editorial/editorial-pilot.md) for the applicable bounded delegation exception.
 
 ## Recover and assess
 
@@ -27,7 +27,7 @@ Save unpublished manuscripts only in drafts/. Update ARTICLE-IDEAS.md and dated 
 
 ## Resource and stopping policy
 
-Use a small adaptive budget, bounded by the owner's explicit authorization. Default proposed pilot scope is at most one substantive manuscript per cycle, one writer and one independent reviewer, with necessary corrections only within the authorized budget. This is a proposed ceiling, not permission to delegate. Check capacity before and after each delegated session; preserve resources for normal usage and separate engineering pilots. If capacity cannot be assessed reliably, avoid starting additional delegated work. Stop at a recoverable boundary rather than weakening review. Do not purchase resources or change other workflows.
+Use a small adaptive budget, bounded by the owner's explicit authorization. Approved pilot scope is at most one substantive manuscript per cycle, one writer and one independent reviewer, with necessary corrections only within the authorized budget. Delegation is permitted only under the linked pilot authorization or another explicit owner authorization. Check capacity before and after each delegated session; preserve resources for normal usage and separate engineering pilots. If capacity cannot be assessed reliably, avoid starting additional delegated work. Stop at a recoverable boundary rather than weakening review. Do not purchase resources or change other workflows.
 
 ## Cycle report
 
