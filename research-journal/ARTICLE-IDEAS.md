@@ -6,7 +6,7 @@ Canonical editorial candidate tracker. All entries below are ideas, not approved
 | --- | --- | --- |
 | What happens when your AI agent forgets everything? | Publication committed; deployment unverified | [Article](../src/content/blog/what-happens-when-your-ai-agent-forgets-everything.mdx); owner approved final manuscript; build not run |
 | Testing agent memory, not just designing it | Idea | Audit recovery and navigation trials |
-| The elastic software engineering workforce | Draft | [Manuscript](../drafts/elastic-software-engineering-workforce.md); owner and editorial review pending |
+| The elastic software engineering workforce | Publication committed; deployment unverified | [Article](../src/content/blog/elastic-software-engineering-workforce.mdx); owner approved final manuscript; build not run |
 | When AI agents manage other AI agents | Idea | Verify scheduled delegation evidence |
 | Building a trading desk without writing the code myself | Idea | Audit development passes |
 | When autonomous agents discover their own requirements | Idea | Verify warm-up and CI discovery chronology |
