@@ -26,3 +26,5 @@ Historical reconstruction and article planning will follow as evidence is recove
 ## Discussion capture and editorial input
 
 Follow the [research capture skill](../.agents/skills/research-capture/SKILL.md) before manuscript work. Capture meaningful questions, perspectives, hypotheses and evidence from available discussions in dated notes, without raw transcripts or private material. The journal is the canonical input for future editorial cycles; cross-chat access is not assumed.
+
+Scheduled editorial consumers follow the [editorial orchestration skill](../.agents/skills/editorial-orchestration/SKILL.md), using this journal and the article tracker as canonical inputs. No article quota; publication remains owner-approved.

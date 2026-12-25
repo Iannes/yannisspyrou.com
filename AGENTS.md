@@ -114,3 +114,7 @@ After content or route changes:
 
 - Read the [research capture skill](.agents/skills/research-capture/SKILL.md) before creating or revising any draft manuscript or published article. Capture substantive new discussion insights in the research journal before synthesis; use existing evidence without duplication when nothing new is available.
 - Treat the journal as the canonical input for scheduled editorial work. Do not assume agents can retrieve other conversations. Preserve owner perspectives, distinguish hypotheses from findings, and maintain public-repository privacy and publication approval boundaries.
+
+## Editorial orchestration
+
+- For owner-requested or separately authorized scheduled editorial cycles, read the [editorial orchestration skill](.agents/skills/editorial-orchestration/SKILL.md). Use readiness-driven selection, scoped responsibilities, recoverable checkpoints and evidence-based review. The skill does not itself authorize scheduling, delegation, publication or deployment; existing approval boundaries remain in force.

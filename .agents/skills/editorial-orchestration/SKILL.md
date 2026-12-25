@@ -1,0 +1,34 @@
+---
+name: editorial-orchestration
+description: Coordinate an authorized editorial cycle using persistent research evidence, readiness-based writing and independent review.
+---
+
+# Editorial orchestration
+
+Use only for an owner-requested or separately authorized scheduled editorial cycle. This skill defines procedure, not authorization to create schedules, delegate or publish.
+
+## Recover and assess
+
+Read AGENTS.md, relevant dated memory, research-journal/README.md, ARTICLE-IDEAS.md, relevant dated journal notes, drafts and published articles. Inspect current Git state and open editorial PRs before changing anything. Follow research-capture, research-documentation, technical-writing, evidence-verification, editorial-review, SEO and memory skills as applicable. Treat repository evidence as canonical; do not assume access to separate chats.
+
+Identify genuinely new insights, changed evidence, unresolved questions and existing drafts that would benefit from revision. An article is ready for drafting when it has a distinct engineering question or perspective, sufficient attributable evidence, a meaningful contribution beyond existing articles and a safe public scope. Hypotheses may be explored if clearly distinguished from findings. If evidence or the owner's perspective is missing, record the gap or ask; do not invent it. No article quota.
+
+## Plan and allocate
+
+Prefer improving an existing draft over creating a duplicate. Select the highest-value ready candidate, or stop with no manuscript changes. Maintain the article tracker as the editorial backlog. Record a recoverable checkpoint before consequential work: revision, candidate, evidence pointers, intended changes, approval state and next action.
+
+When explicitly authorized to delegate, verify the execution context supports delegation and inspect available resource capacity. Use a writer and a separate reviewer for a substantive manuscript; the coordinator owns integration and evidence reconciliation. Give each agent scoped evidence, applicable skills, output path and boundaries. Do not send private conversations or private repository contents. Do not let agents publish or modify experimental repositories. Avoid concurrent edits to the same draft. If delegation is unavailable, report it; never describe self-review as independent review.
+
+## Review and persist
+
+Require review of factual accuracy, evidence links, distinction between observation and hypothesis, originality, author voice, privacy, overlap with published work and relevant SEO guidance. Resolve material findings before marking a draft ready for owner review. Preserve unresolved findings and review provenance. Review the actual final revision; changes affecting findings require re-review. Never manufacture a reviewer result.
+
+Save unpublished manuscripts only in drafts/. Update ARTICLE-IDEAS.md and dated memory with evidence pointers, draft revision, review status, resource usage if available and exact next action. Use authorized GitHub writes; verify success. Do not overwrite owner edits or merge conflicting work without resolution. Keep published content unchanged until explicit approval of the exact manuscript.
+
+## Resource and stopping policy
+
+Use a small adaptive budget, bounded by the owner's explicit authorization. Default proposed pilot scope is at most one substantive manuscript per cycle, one writer and one independent reviewer, with necessary corrections only within the authorized budget. This is a proposed ceiling, not permission to delegate. Check capacity before and after each delegated session; preserve resources for normal usage and separate engineering pilots. If capacity cannot be assessed reliably, avoid starting additional delegated work. Stop at a recoverable boundary rather than weakening review. Do not purchase resources or change other workflows.
+
+## Cycle report
+
+Report new insights, readiness decisions, drafts changed or deliberately left unchanged, evidence and review results, actual delegation and resource limitations, blockers and next action. A no-change cycle is valid. Do not claim publication, deployment or independent review unless verified. Scheduling and publication require separate owner authorization.
