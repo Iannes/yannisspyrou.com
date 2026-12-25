@@ -1,0 +1,16 @@
+# Article ideas
+
+Canonical editorial candidate tracker. All entries below are ideas, not approved manuscripts. Update status here (or link an existing issue if used as tracker); do not mirror status in memory.
+
+| Candidate | Status | Evidence / next step |
+| --- | --- | --- |
+| The memory problem in agentic software engineering | Idea | Recover Agent Memory Starter history |
+| Testing agent memory, not just designing it | Idea | Audit recovery and navigation trials |
+| From AI assistants to an elastic engineering workforce | Idea | Recover earlier discussions and Breezy Greek history |
+| When AI agents manage other AI agents | Idea | Verify scheduled delegation evidence |
+| Building a trading desk without writing the code myself | Idea | Audit development passes |
+| When autonomous agents discover their own requirements | Idea | Verify warm-up and CI discovery chronology |
+| Knowing when not to intervene | Idea | Review observer decisions and limitations |
+| Economics of an elastic engineering workforce | Idea | Collect resource and rework evidence |
+
+Initial source: [25 December observations](daily-notes/2026-12-25.md). No publication order is fixed.
