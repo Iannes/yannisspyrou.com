@@ -9,7 +9,9 @@ export async function getStaticPaths() {
     .filter((entry) => !entry.data.draft)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-  return sortedEntries.map((entry, index) => {
+  return sortedEntries.map((entry) => {
+    const peers = sortedEntries.filter((post) => post.data.archived === entry.data.archived);
+    const index = peers.indexOf(entry);
     const wordCount = entry.body.trim().split(/\s+/).length;
     const readingTimeValue = `${Math.max(1, Math.ceil(wordCount / 220))} min read`;
 
@@ -18,8 +20,8 @@ export async function getStaticPaths() {
       props: {
         entry,
         readingTimeValue,
-        nextPost: index > 0 ? sortedEntries[index - 1] : null,
-        prevPost: index < sortedEntries.length - 1 ? sortedEntries[index + 1] : null,
+        nextPost: index > 0 ? peers[index - 1] : null,
+        prevPost: index < peers.length - 1 ? peers[index + 1] : null,
       },
     };
   });

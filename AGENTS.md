@@ -42,6 +42,7 @@ Required frontmatter for each post:
 
 Optional fields:
 
+- `archived: boolean` (defaults to false; archived posts retain URLs and appear in the archive)
 - `updatedDate: date`
 - `heroImage: string`
 - `tags: string[]`
@@ -52,6 +53,7 @@ Optional fields:
 - `/` -> `src/pages/index.astro`
 - `/about` -> `src/pages/about.astro`
 - `/blog` -> `src/pages/blog/index.astro`
+- `/blog/archive` -> `src/pages/blog/archive.astro`
 - `/blog/[...slug]` -> `src/pages/blog/[...slug].astro`
 - `/tags` -> `src/pages/tags/index.astro`
 - `/tags/[tag]` -> `src/pages/tags/[tag].astro`

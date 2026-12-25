@@ -7,7 +7,7 @@ import TagBadge from '../components/TagBadge.astro';
 const allPosts = await getCollection('blog');
 
 const visiblePosts = allPosts
-  .filter((post) => !post.data.draft)
+  .filter((post) => !post.data.draft && !post.data.archived)
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
 const recentPosts = visiblePosts.slice(0, 3);
@@ -29,7 +29,7 @@ const featuredTags = [...tagCounts.entries()]
   <section class="section-shell pt-16 pb-12">
     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-4">Hi, I&apos;m Yannis.</h1>
     <p class="text-lg text-muted-foreground max-w-xl">
-      I build fast, accessible web applications and share practical notes on frontend engineering, system design, and building reliable UI systems.
+      I build software and explore agentic systems, architecture, automation and engineering experiments.
     </p>
   </section>
 

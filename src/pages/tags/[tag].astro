@@ -24,6 +24,8 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params as { tag: string };
 const { posts = [] } = Astro.props;
+const currentPosts = posts.filter((post) => !post.data.archived);
+const archivedPosts = posts.filter((post) => post.data.archived);
 ---
 
 <BaseLayout title={`Posts tagged "${tag}"`}>
@@ -34,12 +36,12 @@ const { posts = [] } = Astro.props;
 
     <h1 class="text-4xl font-bold tracking-tight text-foreground mb-2">Posts tagged "{tag}"</h1>
     <p class="text-base text-muted-foreground mb-10">
-      {posts.length} {posts.length === 1 ? 'post' : 'posts'} found.
+      {currentPosts.length} current {currentPosts.length === 1 ? 'post' : 'posts'} found.
     </p>
 
-    {posts.length > 0 ? (
+    {currentPosts.length > 0 ? (
       <div class="divide-y divide-border">
-        {posts.map((post) => (
+        {currentPosts.map((post) => (
           <PostListItem
             title={post.data.title}
             dateLabel={post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
@@ -51,7 +53,24 @@ const { posts = [] } = Astro.props;
         ))}
       </div>
     ) : (
-      <p class="text-muted-foreground">No posts found for this tag.</p>
+      <p class="text-muted-foreground">No current posts found for this tag.</p>
+    )}
+    {archivedPosts.length > 0 && (
+      <div class="mt-10">
+        <h2 class="text-xl font-semibold text-foreground mb-2">Archived articles</h2>
+        <div class="divide-y divide-border">
+          {archivedPosts.map((post) => (
+            <PostListItem
+              title={post.data.title}
+              dateLabel={post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+              dateIso={post.data.pubDate.toISOString()}
+              excerpt={post.data.description}
+              href={`/blog/${post.slug}`}
+              tags={post.data.tags ?? []}
+            />
+          ))}
+        </div>
+      </div>
     )}
   </section>
 </BaseLayout>

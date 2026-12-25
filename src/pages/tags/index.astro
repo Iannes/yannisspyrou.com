@@ -6,7 +6,7 @@ import TagBadge from '../../components/TagBadge.astro';
 const posts = await getCollection('blog');
 
 const tagMap = new Map<string, number>();
-for (const post of posts) {
+for (const post of posts.filter((post) => !post.data.archived)) {
   for (const tag of post.data.tags ?? []) {
     tagMap.set(tag, (tagMap.get(tag) ?? 0) + 1);
   }
@@ -20,7 +20,7 @@ const tags = [...tagMap.entries()]
 <BaseLayout title="Tags">
   <section class="section-shell pt-16 pb-20">
     <h1 class="text-4xl font-bold tracking-tight text-foreground mb-2">Tags</h1>
-    <p class="text-base text-muted-foreground mb-10">Browse posts by topic.</p>
+    <p class="text-base text-muted-foreground mb-10">Browse current posts by topic.</p>
 
     {tags.length === 0 ? (
       <p class="text-muted-foreground">No tags found yet.</p>
@@ -31,5 +31,6 @@ const tags = [...tagMap.entries()]
         ))}
       </div>
     )}
+    <p class="mt-8 text-sm text-muted-foreground"><a href="/blog/archive" class="underline hover:text-foreground">Browse earlier technical articles</a></p>
   </section>
 </BaseLayout>

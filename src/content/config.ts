@@ -4,6 +4,7 @@ const blogCollection = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    archived: z.boolean().default(false),
     description: z.string(),
     pubDate: z.date(),
     updatedDate: z.date().optional(),

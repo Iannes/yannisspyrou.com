@@ -12,9 +12,10 @@ export interface Props {
   heroImage?: string;
   readingTime?: string;
   tags?: string[];
+  archived?: boolean;
 }
 
-const { title, description, pubDate, updatedDate, heroImage, readingTime = '5 min read', tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, readingTime = '5 min read', tags = [], archived = false } = Astro.props;
 
 const fallbackSite = 'https://yannisspyrou.com';
 let canonicalURL: URL;
@@ -37,6 +38,12 @@ try {
       <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-4">{title}</h1>
       <TagList tags={tags} />
     </header>
+
+    {archived && (
+      <aside class="mb-8 rounded-lg border border-border p-4 text-sm text-muted-foreground">
+        This article is part of the <a href="/blog/archive" class="underline hover:text-foreground">archive</a>. It is preserved for reference and is no longer actively maintained.
+      </aside>
+    )}
 
     {heroImage && (
       <div class="mb-10 overflow-hidden rounded-lg border border-border">
