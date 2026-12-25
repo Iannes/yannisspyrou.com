@@ -17,7 +17,8 @@ for (const p of pages) {
   else {
     assert.equal(links.length,1,p);
     const path = '/' + p.slice(5).replace(/index\.html$/, '');
-    assert.equal(links[0][1],origin+path,p);
+    const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+    assert.equal(links[0][1],origin+encodedPath,p);
     assert(!urls.has(links[0][1]),p); urls.add(links[0][1]);
   }
   for (const match of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
