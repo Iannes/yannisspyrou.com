@@ -72,7 +72,7 @@ I've been thinking about this as an elastic software engineering workforce. Rath
 
 Today's experiment was a small version of that idea. I set a resource boundary and asked the orchestrator to preserve enough capacity for independent validation. It stopped with a reported 11% of the current five-hour allowance remaining rather than starting another substantial task it might not be able to finish and review.
 
-The allowance had reset between the two development passes, and the readings are rounded. I don't have enough information to calculate the cost of individual tasks, let alone compare this workflow with a human engineering team.
+The allowance had reset between the two development passes, so I couldn't really tell how much each task had consumed. That's something I'd like to measure in future experiments.
 
 What I do have is a stopping point. The repository records the merged work, review findings and the next task. The next session shouldn't need to reconstruct the day from a chat transcript.
 
