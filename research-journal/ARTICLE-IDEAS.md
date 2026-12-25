@@ -4,7 +4,7 @@ Canonical editorial candidate tracker. All entries below are ideas, not approved
 
 | Candidate | Status | Evidence / next step |
 | --- | --- | --- |
-| What happens when your AI agent forgets everything? | Draft | [Manuscript](../drafts/what-happens-when-your-ai-agent-forgets-everything.md); owner and editorial review pending |
+| What happens when your AI agent forgets everything? | Publication committed; deployment unverified | [Article](../src/content/blog/what-happens-when-your-ai-agent-forgets-everything.mdx); owner approved final manuscript; build not run |
 | Testing agent memory, not just designing it | Idea | Audit recovery and navigation trials |
 | The elastic software engineering workforce | Planned next | After memory essay; recover earlier discussions and Breezy Greek history |
 | When AI agents manage other AI agents | Idea | Verify scheduled delegation evidence |
