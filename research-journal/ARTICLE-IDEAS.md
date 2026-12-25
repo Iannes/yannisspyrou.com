@@ -13,4 +13,6 @@ Canonical editorial candidate tracker. All entries below are ideas, not approved
 | Knowing when not to intervene | Idea | Review observer decisions and limitations |
 | Economics of an elastic engineering workforce | Idea | Collect resource and rework evidence |
 
+| What happens when AI agents manage an engineering project? | Draft | [Manuscript](../drafts/ai-agents-manage-engineering-project.md); owner and editorial review pending |
+
 Initial source: [25 December observations](daily-notes/2026-12-25.md). No publication order is fixed.
