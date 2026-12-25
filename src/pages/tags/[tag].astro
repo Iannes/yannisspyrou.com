@@ -6,7 +6,7 @@ import PostListItem from '../../components/PostListItem.astro';
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('blog');
+  const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 
   const uniqueTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
 
@@ -28,7 +28,7 @@ const currentPosts = posts.filter((post) => !post.data.archived);
 const archivedPosts = posts.filter((post) => post.data.archived);
 ---
 
-<BaseLayout title={`Posts tagged "${tag}"`}>
+<BaseLayout title={`Posts tagged "${tag}"`} description={`Engineering articles and archived tutorials about ${tag}.`}>
   <section class="section-shell pt-16 pb-20">
     <a href="/tags" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-8">
       All tags

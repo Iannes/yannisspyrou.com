@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yannisspyrou.com/sitemap-index.xml
-
+Sitemap: https://www.yannisspyrou.com/sitemap-index.xml

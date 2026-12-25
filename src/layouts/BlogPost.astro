@@ -17,19 +17,22 @@ export interface Props {
 
 const { title, description, pubDate, updatedDate, heroImage, readingTime = '5 min read', tags = [], archived = false } = Astro.props;
 
-const fallbackSite = 'https://yannisspyrou.com';
+const fallbackSite = 'https://www.yannisspyrou.com';
 let canonicalURL: URL;
 try {
   canonicalURL = new URL(Astro.url.pathname, Astro.site || fallbackSite);
+  canonicalURL.pathname = canonicalURL.pathname.replace(/\/?$/, '/');
 } catch {
   canonicalURL = new URL(fallbackSite);
 }
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} article={{ pubDate, updatedDate, heroImage }}>
   <article class="section-shell pt-12 pb-20">
     <header class="mb-10">
       <div class="flex items-center gap-2 text-xs text-muted-foreground mb-3">
+        <a href="/about/" class="hover:underline">Yannis Spyrou</a>
+        <span aria-hidden="true">·</span>
         <FormattedDate date={pubDate} />
         <span aria-hidden="true">·</span>
         <span>{readingTime}</span>
