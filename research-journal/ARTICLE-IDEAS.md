@@ -7,13 +7,12 @@ Canonical editorial candidate tracker. All entries below are ideas, not approved
 | What happens when your AI agent forgets everything? | Publication committed; deployment unverified | [Article](../src/content/blog/what-happens-when-your-ai-agent-forgets-everything.mdx); owner approved final manuscript; build not run |
 | Testing agent memory, not just designing it | Idea | Audit recovery and navigation trials |
 | The elastic software engineering workforce | Publication committed; deployment unverified | [Article](../src/content/blog/elastic-software-engineering-workforce.mdx); owner approved final manuscript; build not run |
-| When AI agents manage other AI agents | Idea | Verify scheduled delegation evidence |
+| When AI agents manage other AI agents | Further research | [Cycle 3 maintenance evidence](daily-notes/2026-12-26.md#autonomous-project-maintenance-across-scheduled-cycles); evaluate recurring reconciliation, governance and independent review across remaining cycles; avoid overlap with published autonomy essay |
 | Building a trading desk without writing the code myself | Idea | Audit development passes |
 | When autonomous agents discover their own requirements | Further research | Published autonomy essay already covers warm-up and CI; classify additional review findings and compare review arrangements before standalone treatment |
 | Knowing when not to intervene | Idea | Review observer decisions and limitations |
 | Economics of an elastic engineering workforce | Idea | Collect resource and rework evidence |
 | What happens when you stop managing your AI agents? | Publication committed; deployment unverified | [Article](../src/content/blog/what-happens-when-you-stop-managing-your-ai-agents.mdx); owner approved final manuscript; build unavailable |
-
 | Do AI-built systems need AI at runtime? | Evidence recovery needed | [Historical recovery](daily-notes/2026-12-25.md#retrospective-recovery--february-to-december-2026-recorded-25-december); verify supervisor/actuator and deterministic power-control history; distinguish development from runtime autonomy |
 | When your agent is right about the wrong state | Evidence recovery needed | [Historical recovery](daily-notes/2026-12-25.md#retrospective-recovery--february-to-december-2026-recorded-25-december); recover stale diagnosis and lifecycle artifacts; focus on temporal evidence validity rather than repeating memory essay |
 
