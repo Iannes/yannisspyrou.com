@@ -19,3 +19,7 @@ Read this skill before creating or revising any manuscript, and when asked to pr
 ## Continuity and boundaries
 
 The journal is the canonical research record, not a transcript archive. Dated agent memory records operational checkpoints and pointers, not duplicated research facts. Scheduled editorial agents should read the journal and drafts rather than depend on cross-chat retrieval. If evidence is missing, record the gap or ask the owner; do not fill it with speculation. No article quota. No automatic delegation, publication, deployment or experiment changes without applicable owner authorization. Owner approval of the exact final manuscript remains required before publication.
+
+## Editorial significance filter
+
+Prioritize transferable engineering questions, architectural trade-offs, counterexamples and recurring patterns over routine development progress. Experimental repositories own operational logs; this journal is not a second development log. Capture individual events only when they materially support or challenge a research question, change confidence, or preserve evidence that would otherwise be lost. Keep concise evidence pointers and limitations; do not discard negative results or methodological context. Aggregate related observations rather than manufacture an article idea for each milestone. Apply the same filter during scheduled observation and editorial synthesis. See [writing style](../../../docs/editorial/writing-style.md).
