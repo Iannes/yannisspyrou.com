@@ -2,7 +2,7 @@
 
 Owner approved the proposed editorial pilot on 2026-12-25.
 
-Dot may run a twice-weekly editorial cycle, following the editorial-orchestration skill. Proposed schedule: Monday and Thursday at 10:00 Europe/Athens. Schedule activation must be confirmed separately; this record does not create a task.
+Dot may run a twice-weekly editorial cycle, following the editorial-orchestration skill. Proposed cadence: Monday and Thursday; exact execution timing is maintained in the authorized scheduler, not this public record. Schedule activation must be confirmed separately; this record does not create a task.
 
 ## Authorized scope
 
