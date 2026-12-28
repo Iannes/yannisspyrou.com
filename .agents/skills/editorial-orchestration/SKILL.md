@@ -32,3 +32,7 @@ Use a small adaptive budget, bounded by the owner's explicit authorization. Appr
 ## Cycle report
 
 Report new insights, readiness decisions, drafts changed or deliberately left unchanged, evidence and review results, actual delegation and resource limitations, blockers and next action. A no-change cycle is valid. Do not claim publication, deployment or independent review unless verified. Scheduling and publication require separate owner authorization.
+
+## Editorial selection and stopping judgment
+
+Before allocating a writer or reviewer, make a concise, reasoned selection decision under the writing style's publication-value guidance. Consider reader benefit, distinct contribution, evidence readiness, overlap and whether the material is better used in another article. Prefer an existing draft only if its premise still merits development. Respect owner-deferred candidates: do not reopen without explicit owner authorization. For other candidates, deferral, combination, abandonment or a no-manuscript cycle are valid outcomes; preserve evidence and record the disposition and rationale in the tracker. Writers and reviewers may challenge the premise at any stage; the coordinator should reassess rather than automatically request another revision. Do not treat completed artifacts as a quota or use a numerical scoring rubric. Existing delegation and publication limits remain unchanged.
