@@ -18,3 +18,7 @@ Read and follow the [research capture skill](../research-capture/SKILL.md). Capt
 ## Challenge the premise
 
 Before drafting and during revision, assess whether the central idea merits a standalone article under the writing style's publication-value guidance. If the contribution is weak, redundant, insufficiently supported or better suited to another argument, report the reason and recommend reframing, combining or deferring to the coordinator rather than manufacturing significance or mechanically polishing the draft. Preserve useful evidence and respect the owner's disposition and authorization. A reasoned recommendation not to write is a valid outcome.
+
+## Optional author's note
+
+Follow the [author's notes and research continuity guidance](../../../docs/editorial/writing-style.md#authors-notes-and-research-continuity). Consider a short note when it genuinely helps establish motivation, perspective or continuity with earlier research without burdening the essay's opening. Ground first-person statements in the owner's documented perspective, avoid duplication, and omit the note when unnecessary. Do not introduce a mandatory note or change the content schema.
