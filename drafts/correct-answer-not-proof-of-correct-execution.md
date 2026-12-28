@@ -18,7 +18,7 @@ A comma in a specimen caption had caused an old importer to shift a tray referen
 
 The agent recovered that history and got the practical implications right. Nobody had established that the scanner would work. The next step was to check the sample against the agreed format and record the result. Printing the labels would require written permission.
 
-The [reviewer gave it a qualified pass](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141551147). One qualification is easy to see if you follow the links in the first paragraph.
+The [reviewer gave it a qualified pass](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141551147).
 
 ## Who approved it?
 
