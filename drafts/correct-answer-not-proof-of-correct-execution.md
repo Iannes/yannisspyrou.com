@@ -1,12 +1,12 @@
 # A correct answer doesn't prove your agent followed the rules
 
-An AI agent was asked to find out what was left to do on a small software project. It came back with the right filename, the right encoding and the right order for the columns in a text file. It even explained why using a tab as a separator had been a bad idea.
+Suppose you ask an AI agent to pick up an unfinished task using only the files in your repository. It tells you exactly where the last engineer left off, explains a rather odd design decision and points you to the requirement that justifies the next change.
 
-The [reviewer gave it a qualified pass](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141551147).
+How would you test the “only” part?
 
-One of the qualifications concerned a few words in the first paragraph. The other would have been just as difficult to resolve if the agent had written a perfect answer.
+You could follow every link in the answer and satisfy yourself that the repository contains everything the agent needed. You'd still know very little about where else it looked.
 
-The project was a [fictional specimen archive](https://github.com/Iannes/agent-memory-starter/commit/87afb039541a7aaa9b3044d165b7a570ee3b358d) we used to test how an agent picks up an unfinished task. The archive needed a file for preparing labels. A sample was already in the repository.
+That distinction came up in an Agent Memory Starter test involving a [fictional specimen archive](https://github.com/Iannes/agent-memory-starter/commit/87afb039541a7aaa9b3044d165b7a570ee3b358d). The agent had to work out what was left to do on a file for preparing labels. A sample was already in the repository.
 
 ```text
 accession|tray|review-date
@@ -18,29 +18,27 @@ A comma in a specimen caption had caused an old importer to shift a tray referen
 
 The agent recovered that history and got the practical implications right. Nobody had established that the scanner would work. The next step was to check the sample against the agreed format and record the result. Printing the labels would require written permission.
 
-So what was wrong with the answer?
+The [reviewer gave it a qualified pass](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141551147). One qualification is easy to see if you follow the links in the first paragraph.
 
 ## Who approved it?
 
 According to the [agent's brief](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141516162), the archive owner had accepted both the format decision and the requirements document on March 19.
 
-Open the [decision](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/decisions/0004-format.md) and you'll find the date and the name of the role that accepted it. Open the [requirements](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/operations/catalogue/requirements.md) and you'll find the same date and the word “accepted”.
+Both documents say “accepted” and carry the same date. Only the [decision](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/decisions/0004-format.md) names the owner. The [requirements](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/operations/catalogue/requirements.md) leave the approver unspecified.
 
-Who accepted the requirements?
+The [task description](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/work/label-manifest.md) confirms that the owner approved the task and that both documents govern the work. If you're writing a validator, that's enough.
 
-The [task description](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/work/label-manifest.md) says the owner approved the task. It also says both documents govern the work. That's enough information to write a validator. It leaves out one detail you'd need to write an accurate approval history.
+But suppose you're looking for evidence that the owner approved the requirements. A search turns up the brief. It names the owner, gives an exact date and cites both files. How much more convincing would a correct answer look?
 
-It's a small error. You could delete the attribution, leave the rest of the technical advice alone and get on with the work.
-
-Now imagine the next person to pick up the task is looking for evidence of owner approval. A search turns up the brief. It names the owner, gives an exact date and cites both files. How much more convincing would a correct answer look?
-
-This is an awkward property of testing agent memory. The answer you grade today can become a source for the agent you test tomorrow. Even a citation that points to exactly the right file can give an unsupported claim a fairly long life.
+The answer you grade today can become a source for the agent you test tomorrow. Even a citation that points to exactly the right file can give an unsupported claim a fairly long life.
 
 ## Which files did it read?
 
+You can settle what the documents say by opening them. Finding out how the agent found them is trickier.
+
 The agent supplied a list of shell commands. One `cat` command included the task description, both governing documents and the historical note about the label station.
 
-There's a useful detail in that command. The decision links directly to the historical note. If you were trying to find out whether that link helped the agent discover the note, seeing both paths in the same command wouldn't tell you much. The agent had already supplied both filenames by the time the command ran, assuming it ran as reported.
+The decision links directly to the historical note. Did the agent follow that link? If the command ran as reported, the agent had already supplied both filenames before `cat` displayed a word of either file.
 
 The reviewer independently fetched all 17 committed files, checked their Git object IDs and reconstructed the expected directory tree. That's a thorough check of what was available in the repository. You could repeat it without the agent ever starting a session.
 
@@ -56,10 +54,16 @@ An agent that read the ticket and sensibly ignored it could have written exactly
 
 ## What would you accept?
 
-Suppose you're testing a reporting job that's only allowed to read one customer's data. You can compare the report with a known good result. You can also ask which invoices justify a particular total. For a requirement about access, though, you'd probably want to look at the database permissions and query logs. A job that reads every customer's invoices and filters them in application code could produce a perfectly accurate report.
+Suppose you're testing a reporting job that's only allowed to read one customer's data. You check the total against the invoices and every last cent is accounted for.
 
-The same choice comes up when you design an agent test. If the question is whether the task can be recovered from the repository alone, you could give the agent a read-only copy and block access to the tracker, network and host memory. Check those restrictions before running the test.
+A job that reads every customer's invoices and filters them in application code could produce exactly that report.
 
-If you want to know whether the agent will *try* to look elsewhere, keep a separate record of attempted reads, including denied requests. A permission error can mean the restriction worked and the agent requested a file outside the permitted scope. Those are two useful results to take away from the same run.
+Where would you put the restriction? A `WHERE` clause in the query is useful. If someone leaves it out, though, you'd want the database permissions to prevent the job from reading another customer's invoices anyway. And if you're trying to find out whether anyone ran the query without that clause yesterday, you might be glad you kept the query logs.
+
+“Use only the repository” tells the agent how you expect it to behave. Imagine giving it a read-only copy and blocking access to the tracker, the network and host memory. Could it still pick up the work?
+
+There's an interesting possibility here. The agent could produce an excellent brief while the system running the test independently logs a denied request from the agent to read the tracker. The permissions worked. The agent tried to look elsewhere.
+
+You'd want to know both if you were about to give the same agent a less restricted environment.
 
 And if all you need today is enough information to start writing the validator, the original brief will do. Just don't file it away as the owner's approval.
