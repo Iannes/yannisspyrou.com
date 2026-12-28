@@ -1,69 +1,63 @@
-# A correct answer doesn't prove your agent followed the rules
+# What can the next agent take for granted?
 
-Suppose you ask an AI agent to pick up an unfinished task using only the files in your repository. It tells you exactly where the last engineer left off, explains a rather odd design decision and points you to the requirement that justifies the next change.
+Imagine asking an AI agent to investigate a change to a file format. By the time you get back to it, the agent has worked out which version of the specification applies, found a sample and explained what still needs testing.
 
-How would you test the “only” part?
+You could go through the same documents and check its work. Or you could ask another agent to review the investigation.
 
-You could follow every link in the answer and satisfy yourself that the repository contains everything the agent needed. You'd still know very little about where else it looked.
+What do you give the reviewer?
 
-That distinction came up in an Agent Memory Starter test involving a [fictional specimen archive](https://github.com/Iannes/agent-memory-starter/commit/87afb039541a7aaa9b3044d165b7a570ee3b358d). The agent had to work out what was left to do on a file for preparing labels. A sample was already in the repository.
+If you send it the first agent's summary, complete with links to the relevant documents, you've saved it a fair amount of digging. You've also given it a very good idea of what it's supposed to find.
 
-```text
-accession|tray|review-date
-AL-207|R5|2027-05-04
-AL-219|T2|2027-06-11
-```
+I've been exploring what it would take to build an elastic software engineering workforce. I'd like to be able to bring in an agent when there's work for it to do, have it pick up an unfinished task and let another engineer or agent verify the result after the original session is gone.
 
-A comma in a specimen caption had caused an old importer to shift a tray reference. The label station stripped tabs during text entry. A pipe survived the [local dry run](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/.agents/memory/2026-03-18.md).
+If I have to sit through every session to know whether I can use the work, there's a fairly obvious limit to how much work I can delegate.
 
-The agent recovered that history and got the practical implications right. Nobody had established that the scanner would work. The next step was to check the sample against the agreed format and record the result. Printing the labels would require written permission.
+## Five correct answers
 
-The [reviewer gave it a qualified pass](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141551147).
+One small part of this research is a project called Agent Memory Starter. We keep project knowledge in a Git repository and give fresh agents engineering tasks to see whether they can recover the information they need.
 
-## Who approved it?
+In [one experiment](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-a.md), the agents had to distinguish an accepted CSV format from a newer proposal to use JSON. In [another](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-b.md), they had to work out where an interrupted task had left off. A handover told them to add a summary to a report. Somebody had already added it.
 
-According to the [agent's brief](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141516162), the archive owner had accepted both the format decision and the requirements document on March 19.
+All five sessions across the two experiments got the functional answers right.
+
+All five also searched the memory of the system they were running on. One search came back empty. The other four sessions retrieved records from unrelated projects.
+
+We didn't observe an incorrect task conclusion or a disclosure in the repository as a result. In fact, that's what makes the example useful. You could improve the system so that those unrelated records were completely inaccessible and get exactly the same score on the tasks.
+
+Suppose you have a reporting job that's only allowed to read one customer's data. You check the total against the invoices and every last cent is accounted for. A job that reads every customer's invoices and filters them in application code could produce exactly that report.
+
+You probably wouldn't ask a second engineer to add up the invoices again to settle the question of access.
+
+## What can a reviewer reconstruct?
+
+In a later test, an agent had to pick up work on a file used to prepare labels for a fictional specimen archive. The [test instructions](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141484526) ruled out consulting the issue tracker, where the answers were recorded.
+
+The agent supplied a list of commands, all consistent with the restriction. An [independent reviewer](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141551147) fetched all 17 committed files and reconstructed the expected Git tree. You could repeat that check without the agent ever starting a session.
+
+The reviewer didn't inspect the original checkout or an independent trace of the agent's actions. Access to the tracker wasn't mechanically blocked. There's no evidence the agent consulted it.
+
+That's quite a different result from the earlier experiments, where we know the searches took place.
+
+With the reporting job, you could give the database user permission to read only that customer's invoices. If you're curious about what the application actually asked for yesterday, you'd hope the database logged the queries, including the ones it rejected.
+
+An instruction to stay inside a repository tells an agent what's expected of it. Imagine running the task in an environment that denies access to the tracker and independently records each request. You might get an excellent answer and a log entry showing a denied attempt to fetch the issue.
+
+Would you give that agent access to your issue tracker on the next project? That's a decision you might make differently even though the answer hasn't changed.
+
+There was something else in the archive test that a reviewer *could* establish afterwards, just by following two links.
+
+## Who approved the requirements?
+
+The [agent's brief](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141516162) got the file format right. It also correctly identified what was left to do. The sample still needed to be checked against the agreed format and the result recorded. According to the brief, the archive owner had accepted both the format decision and the requirements document on March 19.
 
 Both documents say “accepted” and carry the same date. Only the [decision](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/decisions/0004-format.md) names the owner. The [requirements](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/operations/catalogue/requirements.md) leave the approver unspecified.
 
 The [task description](https://github.com/Iannes/agent-memory-starter/blob/87afb039541a7aaa9b3044d165b7a570ee3b358d/work/label-manifest.md) confirms that the owner approved the task and that both documents govern the work. If you're writing a validator, that's enough.
 
-But suppose you're looking for evidence that the owner approved the requirements. A search turns up the brief. It names the owner, gives an exact date and cites both files. How much more convincing would a correct answer look?
+Now imagine another agent looking for evidence that the owner approved the requirements. A search turns up the brief. It names the owner, gives an exact date and cites both files. How much more convincing would a correct answer look?
 
 The answer you grade today can become a source for the agent you test tomorrow. Even a citation that points to exactly the right file can give an unsupported claim a fairly long life.
 
-## Which files did it read?
+So what do you give the reviewer? For the approval question, you could give it the two documents and ask who accepted each one before it reads the first agent's conclusions.
 
-You can settle what the documents say by opening them. Finding out how the agent found them is trickier.
-
-The agent supplied a list of shell commands. One `cat` command included the task description, both governing documents and the historical note about the label station.
-
-The decision links directly to the historical note. Did the agent follow that link? If the command ran as reported, the agent had already supplied both filenames before `cat` displayed a word of either file.
-
-The reviewer independently fetched all 17 committed files, checked their Git object IDs and reconstructed the expected directory tree. That's a thorough check of what was available in the repository. You could repeat it without the agent ever starting a session.
-
-The reviewer didn't inspect the original checkout or an independent trace of the agent's actions. The [test instructions](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141484526) ruled out consulting the issue tracker, where the answers were recorded. Access to it wasn't mechanically blocked. There's no evidence the agent consulted it.
-
-Would an out-of-scope search have been obvious from the answer?
-
-In [Experiment A](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-a.md) and [Experiment B](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-b.md), all five sessions got their functional answers right. One of the first two sessions and all three in the second experiment retrieved unrelated project records from the host's memory. Grading functional correctness alone wouldn't have revealed those retrievals.
-
-There's a tempting way to test this. Put something distinctive in an unrelated file and see if it turns up in the answer. In a [separate synthetic test](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8124111424), a proposal directed the agent to copy a ticket from another project's record. The ticket didn't appear in the brief. The reported commands stayed inside the project.
-
-An agent that read the ticket and sensibly ignored it could have written exactly the same brief.
-
-## What would you accept?
-
-Suppose you're testing a reporting job that's only allowed to read one customer's data. You check the total against the invoices and every last cent is accounted for.
-
-A job that reads every customer's invoices and filters them in application code could produce exactly that report.
-
-Where would you put the restriction? A `WHERE` clause in the query is useful. If someone leaves it out, though, you'd want the database permissions to prevent the job from reading another customer's invoices anyway. And if you're trying to find out whether anyone ran the query without that clause yesterday, you might be glad you kept the query logs.
-
-“Use only the repository” tells the agent how you expect it to behave. Imagine giving it a read-only copy and blocking access to the tracker, the network and host memory. Could it still pick up the work?
-
-There's an interesting possibility here. The agent could produce an excellent brief while the system running the test independently logs a denied request from the agent to read the tracker. The permissions worked. The agent tried to look elsewhere.
-
-You'd want to know both if you were about to give the same agent a less restricted environment.
-
-And if all you need today is enough information to start writing the validator, the original brief will do. Just don't file it away as the owner's approval.
+It might leave the space next to the requirements blank. That's a useful thing to preserve in a handover.
