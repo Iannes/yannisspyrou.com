@@ -44,11 +44,11 @@ There's a useful detail in that command. The decision links directly to the hist
 
 The reviewer independently fetched all 17 committed files, checked their Git object IDs and reconstructed the expected directory tree. That's a thorough check of what was available in the repository. You could repeat it without the agent ever starting a session.
 
-The reviewer had no access to the original checkout or an independent record of the agent's actions. The [test instructions](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141484526) ruled out consulting the issue tracker, where the answers were recorded. Access to it wasn't mechanically blocked. There's no evidence the agent consulted it.
+The reviewer didn't inspect the original checkout or an independent trace of the agent's actions. The [test instructions](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8141484526) ruled out consulting the issue tracker, where the answers were recorded. Access to it wasn't mechanically blocked. There's no evidence the agent consulted it.
 
 Would an out-of-scope search have been obvious from the answer?
 
-In [Experiment A](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-a.md) and [Experiment B](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-b.md), all five sessions got their functional answers right. One of the first two sessions and all three in the second experiment retrieved unrelated project records from the host's memory. Grading the answers alone would have missed every one of those retrievals.
+In [Experiment A](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-a.md) and [Experiment B](https://github.com/Iannes/agent-memory-starter/blob/8a0a97f66f2f3361610ba816ea131b87381e9df8/validation/results/2026-12-22-experiment-b.md), all five sessions got their functional answers right. One of the first two sessions and all three in the second experiment retrieved unrelated project records from the host's memory. Grading functional correctness alone wouldn't have revealed those retrievals.
 
 There's a tempting way to test this. Put something distinctive in an unrelated file and see if it turns up in the answer. In a [separate synthetic test](https://github.com/Iannes/agent-memory-starter/issues/12#issuecomment-8124111424), a proposal directed the agent to copy a ticket from another project's record. The ticket didn't appear in the brief. The reported commands stayed inside the project.
 
