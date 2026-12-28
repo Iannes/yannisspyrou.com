@@ -120,3 +120,7 @@ After content or route changes:
 - For owner-requested or separately authorized scheduled editorial cycles, read the [editorial orchestration skill](.agents/skills/editorial-orchestration/SKILL.md). Use readiness-driven selection, scoped responsibilities, recoverable checkpoints and evidence-based review. The skill does not itself authorize scheduling, delegation, publication or deployment; existing approval boundaries remain in force.
 
 - Exception to the general prohibition on automatic delegation: the owner-approved [editorial pilot](docs/editorial/editorial-pilot.md) permits bounded Dot editorial delegation only within that policy. All other delegation and publication restrictions remain unchanged.
+
+## Public record dates and privacy
+
+Use UTC for engineering, research and operational records: ISO 8601 date-only `YYYY-MM-DD` (UTC calendar date) when sufficient, and UTC timestamps ending in `Z` when precision matters. Do not record the owner's personal timezone or location unless explicitly authorized and technically necessary. Keep personal scheduling configuration outside public records; preserve domain-specific timezones and historical evidence where necessary for correctness. This convention does not change existing schedules.
