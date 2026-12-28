@@ -14,3 +14,7 @@ Write manuscripts in drafts/ and update the article tracker. Never invent experi
 ## Before writing or revising
 
 Read and follow the [research capture skill](../research-capture/SKILL.md). Capture substantive new research insights in the journal before manuscript synthesis; recover existing evidence when no new capture is needed.
+
+## Challenge the premise
+
+Before drafting and during revision, assess whether the central idea merits a standalone article under the writing style's publication-value guidance. If the contribution is weak, redundant, insufficiently supported or better suited to another argument, report the reason and recommend reframing, combining or deferring to the coordinator rather than manufacturing significance or mechanically polishing the draft. Preserve useful evidence and respect the owner's disposition and authorization. A reasoned recommendation not to write is a valid outcome.
