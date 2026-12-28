@@ -16,3 +16,7 @@ Report findings with location, severity, evidence and suggested correction; dist
 ## Contextual internal links
 
 When preparing a new article, inspect relevant existing published articles for natural opportunities to link in both directions. Prefer descriptive anchor text embedded in existing prose; preserve the author's voice and avoid forced links or keyword stuffing. Verify destination routes and distinguish proposed links from applied changes. Existing published articles may be edited only with applicable owner approval; the editorial pilot may propose such changes but must not publish them autonomously.
+
+## Separate quality from publication value
+
+Assess whether the article merits publication independently of factual accuracy, prose quality and standalone readability. Consider the actual reader benefit, distinct contribution, overlap and whether the evidence better supports another article. Explicitly allow a verdict of technically sound but insufficient standalone editorial value. Recommend deferral, combination, reframing or abandonment where appropriate, with reasons; do not assume every finding can or should be resolved through another writing pass. Preserve review provenance and leave disposition to the authorized coordinator and owner. No numerical scoring or mandatory article structure.
