@@ -9,6 +9,8 @@ Read the draft, relevant evidence and editorial policies. Check central argument
 
 Review whether the form suits the subject: does an essay develop an idea rather than recite a report? Do headings, lists and examples earn their place? Is uncertainty integrated without weakening factual precision? Do not require a fixed narrative arc or penalize a tutorial for useful procedural structure. Avoid replacing the owner's voice with another author's mannerisms.
 
+Read the article first as a practicing software engineer unfamiliar with the author's projects and previous discussions. Can the reader understand why the problem matters, what the author is investigating, how the evidence advances the argument and what changes in the reader's understanding? Assess motivation, narrative coherence, reader relevance and intellectual contribution independently of prose quality and factual accuracy. A technically correct account with no meaningful standalone purpose is a material editorial finding. Do not repair a missing argument merely by requesting an introductory paragraph. See [writing style](../../../docs/editorial/writing-style.md#start-with-a-reason-to-write). Then check the evidence and context; do not claim a genuinely unfamiliar-reader test when this is a simulated reading perspective.
+
 Report findings with location, severity, evidence and suggested correction; distinguish blockers from optional improvements. Prefer a reviewer distinct from the author when authorized and available; otherwise label self-review accurately. Resolve blockers and record review status against the exact draft revision. Do not publish or imply owner approval. Request approval of the final text.
 
 ## Contextual internal links
