@@ -8,9 +8,9 @@ tags:
 draft: true
 ---
 
-One of the things I found encouraging about [letting AI agents manage an engineering project](/blog/what-happens-when-you-stop-managing-your-ai-agents/) was that a reviewer identified a missing requirement.
+One of the things that stood out to me about [letting AI agents manage an engineering project](/blog/what-happens-when-you-stop-managing-your-ai-agents/) was that a reviewer identified a missing requirement.
 
-We wanted to calculate a technical indicator. With the amount of historical data available to the application, the calculation couldn't even get started. The agent managing the project added the work required to make more history available.
+We wanted to calculate a technical indicator. With the amount of historical data available to the application, the calculation couldn't even get started. The agent managing the project added a task to make more history available.
 
 Looking back at the same project, a personal trading research desk, I think we were drifting away from what I wanted to end up with. The workflow I eventually settled on was much narrower. I wanted to receive notifications.
 
@@ -56,7 +56,7 @@ In [Agent Memory Starter](https://github.com/Iannes/agent-memory-starter), we're
 
 The proposal uses Matt Pocock's [Grill With Docs](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md) to work through decisions with the owner and document what the terms mean as we go. A [follow-up proposal](https://github.com/Iannes/agent-memory-starter/blob/37ef38afe1098042c10c1c18528cb5ae01ca38bb/docs/post-discovery.md) covers turning that agreement into a specification, working through outstanding decisions and breaking the work into tickets.
 
-Both changes are still under review. We haven't run a comparison to find out whether doing this would save us any work. Asking someone to explain their entire development workflow every time they want to fix a broken link to the logs would be a fairly effective way of wasting their time. The proposal lets routine, well-defined changes on established projects proceed without another interview.
+At the time of writing, both changes are still under review. We haven't run a comparison to find out whether doing this would save us any work. Asking someone to explain their entire development workflow every time they want to fix a broken link to the logs would be a fairly effective way of wasting their time. The proposal lets routine, well-defined changes on established projects proceed without another interview.
 
 There's a cost in the other direction too. I might happily approve a written description of a dashboard and only realize how little use I have for it after a day of forgetting to open it.
 
