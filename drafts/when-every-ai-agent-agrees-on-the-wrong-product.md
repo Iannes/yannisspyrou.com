@@ -1,65 +1,56 @@
 ---
-title: "What if all your AI agents agree on the wrong product?"
-description: "How a single assumption about a user's workflow can survive implementation, integration and review, and why it matters when AI agents plan their own work."
+title: "When engineering capacity scales faster than engineering judgment"
+description: "What a working chart and an autonomous code review reveal about deciding which engineering work is ready to delegate."
 tags:
   - ai
   - software engineering
   - agentic systems
+  - architecture
 draft: true
 ---
 
-One of the things that stood out to me about [letting AI agents manage an engineering project](/blog/what-happens-when-you-stop-managing-your-ai-agents/) was that a reviewer identified a missing requirement.
+The chart on my screen had a fairly regular pattern to it. I couldn't tell which instrument I was looking at, and there was nowhere to select a symbol.
 
-We wanted to calculate a technical indicator. With the amount of historical data available to the application, the calculation couldn't even get started. The agent managing the project added a task to make more history available.
+As it happens, I wasn't looking at any instrument at all. The chart was part of a smoke test. We'd deliberately left the actual analysis out of it.
 
-Looking back at the same project, a personal trading research desk, I think we were drifting away from what I wanted to end up with. The workflow I eventually settled on was much narrower. I wanted to receive notifications.
+The distinction mattered because the whole reason for building a desktop and mobile interface was to help me make sense of that analysis. The review reported that the chart worked in the browser and offline. Looking at it locally, I could see how little that told me about what it would be like to use the application.
 
-How was the reviewer supposed to work that out?
+By then I'd already had to intervene once over the chart.
 
-Given the calculation and the data, an engineer could demonstrate that we needed more history. There was very little about either of them that would tell an engineer how I wanted to spend my morning.
+## How we ended up designing a renderer
 
-I suspect I hadn't defined the end product precisely enough. It's also possible that what I wanted changed as the work progressed. The capabilities of the tools available to us and the amount of engineering effort we were putting into controls may have influenced where we ended up. In hindsight it's particularly easy to describe a simpler product once you've had the benefit of exploring a more complicated one.
+I'd wanted to use an established charting library. The [original architecture](https://github.com/Iannes/yannisspyrou.com/blob/main/research-journal/daily-notes/2026-12-28.md#proportionality-of-engineering-controls) called for us to draw the charts ourselves using native SVG.
 
-## Who's looking at the screen?
+There was a reasonable explanation for that decision. None of the libraries under consideration had cleared all the checks we'd put in place around dependency provenance, license notices and offline use. Limiting the renderer to the features we needed made it possible to proceed within those constraints.
 
-Take a hypothetical example from a different domain. Imagine you're building something to help a developer keep track of failed builds across several repositories.
+There was an engineering cost on the other side of that decision, too. Every feature we chose to implement in SVG became something we'd have to maintain. We'd been quite specific about what it would take to accept somebody else's implementation of a chart. The consequence of those checks was that we were about to take on one of our own.
 
-An agent puts together a plan. Collect the build results, expose the latest status of each repository through an API and display the failures on a single page. Give the developer a link to the logs for each failure.
+I asked for conventional supply chain checks appropriate to a presentation dependency. The revised architecture used Lightweight Charts. The analytical engine remained deterministic and the guarantees around historical analysis stayed in place.
 
-There's a perfectly reasonable end-to-end test for this. Fail a build, open the page and follow the link to the correct logs.
+That was the library rendering the pattern on my screen.
 
-Now suppose the developer is quite happy with the page their existing CI provider gives them. The problem is that they push a change, go back to their editor and find out over lunch that the build failed ten minutes after they started work.
+Changing the library had settled how to draw the chart. I still wanted to get to the point where I could select an instrument and see the analysis for it. I asked for that usable slice of the application to take priority over further work on individual pieces of infrastructure. Even the way I ran the application during development needed attention. I wanted to use the usual Vite commands. We already had a custom Python launcher for production, and it was becoming part of the development workflow.
 
-Try running the test again. This time leave the page closed.
+## What was ready to delegate?
 
-That's a fairly important detail to agree on before anyone starts designing the API. If the developer wants a message in their existing chat application when their build fails, we might be able to configure an integration the CI provider already offers.
+In [What happens when you stop managing your AI agents?](https://yannisspyrou.com/blog/what-happens-when-you-stop-managing-your-ai-agents/) I described the first autonomous pass on this same project. An orchestrator planned the work, delegated it, revised the backlog, arranged independent review and merged changes that had passed validation.
 
-We could have caught this during review. A reviewer might well ask why we're building another page. But look at what we've given the reviewer to work with. The ticket says the developer should be able to see all the failed builds in one place. The code does that. Even the end-to-end test starts by assuming the developer will go looking for them.
+Some of the most useful work came out of review. A reviewer spotted that a calculation needed more history than was available, and the orchestrator added work to supply it. In another case a reviewer found a counterexample to an implementation that was passing its tests.
 
-Where did we get that requirement from?
+The missing history is a particularly useful comparison. Once the reviewer identified it, there was a dependency the orchestrator could put in the backlog. The calculation needed that data to be correct.
 
-## How much work can we start before we find out?
+The renderer also depended on something. It depended on whether the extra assurance we wanted from a third-party library was worth the responsibility of maintaining our own renderer. As far as the architecture was concerned, that decision had already been made.
 
-When I wrote about an [elastic software engineering workforce](/blog/elastic-software-engineering-workforce/), I was interested in how much work we could distribute once we'd agreed on the interfaces between components.
+A reviewer working independently of the implementer can still take the same architectural decision for granted. And in the case of the smoke test, the reviewer and I could agree completely about what worked. Deciding how much further to go before putting real analysis in front of a user was a separate judgment.
 
-In this example we could agree on every interface. We could even have the collection, API and frontend work reviewed by separate agents. Their agreement would tell us very little about whether the developer ever intended to open that page. All three assignments came from the same plan.
+That's where I think the ability to allocate more engineers gets interesting. Work can be technically independent enough to proceed in parallel and still depend on a single decision about whether any of it is worth doing. The more of it we start, the more we may commit to an assumption we haven't examined.
 
-There's nothing particularly new about discovering this in a software project. What's interesting to me is what happens to the interval between proposing a solution and showing somebody what it does.
+When I wrote about [an elastic software engineering workforce](https://yannisspyrou.com/blog/elastic-software-engineering-workforce/), I described varying the mix of agents doing implementation, investigation and review as demand changes. The ability to contract that workforce matters here. Sometimes there's enough work for someone to investigate a decision and very little that's ready to implement until it's settled.
 
-If an agent can turn a suggestion into a backlog and allocate workers as soon as the tasks are ready, quite a lot of engineering can fit into that interval. And the better we get at making those tasks independent, the more of them we can start before we get an answer to a question they all depend on.
+I'd like to keep the rest of that [capacity on standby](https://github.com/Iannes/yannisspyrou.com/blob/main/research-journal/daily-notes/2026-12-30.md#demand-driven-workforce-allocation). That can mean releasing workers as they finish or get blocked and bringing them back when there's useful work for them. There's no need to keep idle sessions running.
 
-We could use some of that capacity to shorten the interval. In the build example, how soon could we show the developer what happens after they push a broken change and go back to their editor? A demonstration using a single repository might be enough to find out that they only want a message when a build they started fails. That would change which events we need to process and who should receive them.
+The orchestrator exercised some of that restraint [during the first pass](https://yannisspyrou.com/blog/what-happens-when-you-stop-managing-your-ai-agents/#engineering-capacity-as-a-resource). It had enough capacity to start another task, but too little left for independent review. It stopped where the work could safely resume.
 
-That's the kind of detail I'd like the engineer implementing the integration and the engineer reviewing it to be able to trace back to the person who asked for it.
+I made the call on the chart. The orchestrator made the call to stop. Both decisions affected how much implementation work it made sense to take on.
 
-In [Agent Memory Starter](https://github.com/Iannes/agent-memory-starter), we're proposing that the owner of a new project [confirm a written description of the product](https://github.com/Iannes/agent-memory-starter/blob/7b469c1deb4d466ab1feb4648c1bf559642acb9f/docs/requirements-discovery.md) before an agent plans or delegates implementation. Part of that description is what someone should be able to do and how we'll know it works. In this example I'd also want to record that we can leave the existing build page alone.
-
-The proposal uses Matt Pocock's [Grill With Docs](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md) to work through decisions with the owner and document what the terms mean as we go. A [follow-up proposal](https://github.com/Iannes/agent-memory-starter/blob/37ef38afe1098042c10c1c18528cb5ae01ca38bb/docs/post-discovery.md) covers turning that agreement into a specification, working through outstanding decisions and breaking the work into tickets.
-
-At the time of writing, both changes are still under review. We haven't run a comparison to find out whether doing this would save us any work. Asking someone to explain their entire development workflow every time they want to fix a broken link to the logs would be a fairly effective way of wasting their time. The proposal lets routine, well-defined changes on established projects proceed without another interview.
-
-There's a cost in the other direction too. I might happily approve a written description of a dashboard and only realize how little use I have for it after a day of forgetting to open it.
-
-That's why I'd like to measure the time it takes to get to a workflow the owner has actually tried and accepted, including the time spent answering questions and the work we end up throwing away.
-
-If we can have as many engineering agents as we need, how soon can we find out we don't need to build the dashboard?
+As implementation gets cheaper to allocate, I suspect more of the value of an engineer's time will lie in judging which work is worthwhile, which dependencies are settled, and how much we can actually review and integrate. Keeping every available agent busy could get in the way of doing that work well.
