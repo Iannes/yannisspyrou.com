@@ -15,7 +15,7 @@ With an elastic engineering workforce, we can expand and contract capacity on de
 
 It’s easy to spot a dependency when one engineer needs code another has yet to write. A shared decision can be harder to see. Two agents can each complete their assignment without waiting for the other, while both depend on the same assumption about what the product should do.
 
-That’s why clear requirements matter from the start. People and the language models they work with need a common vocabulary for the domain. They also need to understand the reasoning behind architectural decisions, including where those decisions apply. A rule can be perfectly clear and still be too broad.
+That’s why clear requirements matter from the start. Looking back at our own autonomous engineering work, insufficient clarity about the intended product was one of the problems we identified. People and the language models they work with need a common vocabulary for the domain. They also need to understand the reasoning behind architectural decisions, including where those decisions apply. A rule can be perfectly clear and still be too broad.
 
 In one project, strict checks on the origin and licensing of dependencies and their use offline made drawing a chart directly in SVG a reasonable choice. I judged those controls excessive for the presentation layer and asked for an established charting library. The requirement that the same inputs produce the same analytical results stayed in place.
 
