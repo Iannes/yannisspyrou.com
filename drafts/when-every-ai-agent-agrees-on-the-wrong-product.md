@@ -31,7 +31,7 @@ When I looked at the result locally, the chart on my screen had a fairly regular
 
 As it happens, I wasn't looking at any instrument at all. We'd deliberately left the actual analysis out of the smoke test.
 
-The distinction mattered because the whole reason for building the interface was to help me make sense of that analysis. The review reported that the chart worked in the browser and offline. Looking at it locally, I could see how little that told me about what it would be like to use the application.
+The distinction mattered because the whole reason for building the interface was to help me make sense of that analysis. The review reported checks in two browsers and a successful offline rebuild. Looking at it locally, I could see how little that told me about what it would be like to use the application.
 
 Changing the library had settled how to draw the chart. I still wanted to get to the point where I could select an instrument and see the analysis for it. I asked for that usable slice of the application to take priority over further work on individual pieces of infrastructure. Even the way I ran the application during development needed attention. I wanted to use the usual Vite commands. We already had a custom Python launcher for production, and it was becoming part of the development workflow.
 
